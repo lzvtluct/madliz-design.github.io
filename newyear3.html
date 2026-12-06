@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Предсказания на 2027 год</title>
+<meta name="description" content="Узнай своё случайное предсказание на 2027 год!">
+<style>
+  :root {
+    --bg1: #0f0c29;
+    --bg2: #302b63;
+    --bg3: #24243e;
+    --accent: #ffd700;
+    --accent2: #ff6b9d;
+    --text: #f5f5f7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    color: var(--text);
+    padding: 20px;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  @keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  /* Звёзды на фоне */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 3s infinite ease-in-out;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    width: 100%;
+  }
+
+  h1 {
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    margin-bottom: 10px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    opacity: 0.7;
+    margin-bottom: 30px;
+    font-size: 1rem;
+  }
+
+  /* Кристальный шар */
+  .ball {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 30px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,215,0,0.3) 30%, rgba(255,107,157,0.5) 60%, rgba(48,43,99,0.9));
+    box-shadow: 0 0 60px rgba(255, 215, 0, 0.4), inset 0 0 40px rgba(255,255,255,0.3);
+    animation: float 4s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+  }
+  .ball:hover { transform: scale(1.05); }
+  .ball:active { transform: scale(0.95); }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  .ball.shaking {
+    animation: shake 0.5s;
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px) rotate(-5deg); }
+    75% { transform: translateX(10px) rotate(5deg); }
+  }
+
+  /* Карточка предсказания */
+  .prediction-card {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 30px 25px;
+    margin: 20px 0;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+  .prediction-card.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Кнопка */
+  .btn {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #1a1a2e;
+    border: none;
+    padding: 16px 40px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+    letter-spacing: 0.5px;
+  }
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 35px rgba(255, 107, 157, 0.5);
+  }
+  .btn:active { transform: translateY(0); }
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Счётчик */
+  .counter {
+    margin-top: 25px;
+    font-size: 0.9rem;
+    opacity: 0.6;
+  }
+
+  /* Кнопка шаринга */
+  .share-btn {
+    margin-top: 15px;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    color: var(--text);
+    padding: 10px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+    display: none;
+  }
+  .share-btn.show { display: inline-block; }
+  .share-btn:hover { background: rgba(255,255,255,0.1); }
+
+  footer {
+    margin-top: 40px;
+    font-size: 0.8rem;
+    opacity: 0.5;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 480px) {
+    .ball { width: 140px; height: 140px; font-size: 2.5rem; }
+    .btn { padding: 14px 30px; font-size: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<div class="container">
+  <h1>🔮 Предсказания 2027</h1>
+  <p class="subtitle">Нажми на шар — узнай, что тебя ждёт в новом году</p>
+
+  <div class="ball" id="ball" role="button" tabindex="0" aria-label="Нажми, чтобы получить предсказание">✨</div>
+
+  <div class="prediction-card" id="card" aria-live="polite"></div>
+
+  <button class="btn" id="btn">Получить предсказание</button>
+
+  <button class="share-btn" id="shareBtn">📤 Поделиться</button>
+
+  <div class="counter" id="counter"></div>
+</div>
+
+<footer>© 2027 Предсказания. Все совпадения случайны 😉</footer>
+
+<script>
+// ===== Предсказания (добавьте свои) =====
+const predictions = [
+  "В 2027 году ты наконец поймёшь, чего хочешь от жизни.",
+  "Тебя ждёт неожиданное путешествие в новую страну.",
+  "Звезды говорят: крупная финансовая удача уже близко.",
+  "Ты встретишь человека, который изменит твоё мировоззрение.",
+  "2027 год принесёт тебе долгожданную гармонию в отношениях.",
+  "Твоё хобби превратится во что-то большее.",
+  "Неожиданное предложение о работе изменит всё.",
+  "Ты наконец начнёшь то дело, о котором мечтал годами.",
+  "Здоровье укрепится, а энергия будет бить ключом.",
+  "Старый друг вернётся в твою жизнь с важной новостью.",
+  "Ты получишь признание за то, что раньше казалось незаметным.",
+  "2027 — год перемен: переезд или ремонт не за горами.",
+  "Тебя ждёт романтическое приключение, которого ты не ждал.",
+  "Финансовая независимость станет ближе, чем кажется.",
+  "Ты откроешь в себе талант, о котором не подозревал.",
+  "Год принесёт важное знакомство через интернет.",
+  "Ты научишься говорить «нет» и почувствуешь свободу.",
+  "Крупная покупка окажется очень удачной.",
+  "Твоя мечта начнёт сбываться с неожиданной стороны.",
+  "2027 год подарит тебе уверенность в завтрашнем дне.",
+  "Ты помиришься с тем, с кем давно был в ссоре.",
+  "Удача придёт через случайную встречу.",
+  "Тебя ждёт творческий прорыв.",
+  "Год научит тебя важному уроку — и это к лучшему.",
+  "Ты найдёшь ответ на вопрос, который мучил годами."
+];
+
+// ===== Звёзды =====
+const starsContainer = document.getElementById('stars');
+for (let i = 0; i < 80; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 0.5;
+  s.style.width = size + 'px';
+  s.style.height = size + 'px';
+  s.style.left = Math.random() * 100 + '%';
+  s.style.top = Math.random() * 100 + '%';
+  s.style.animationDelay = Math.random() * 3 + 's';
+  starsContainer.appendChild(s);
+}
+
+// ===== Логика =====
+const ball = document.getElementById('ball');
+const btn = document.getElementById('btn');
+const card = document.getElementById('card');
+const counter = document.getElementById('counter');
+const shareBtn = document.getElementById('shareBtn');
+
+let lastIndex = -1;
+let total = 0;
+let busy = false;
+let currentPrediction = '';
+
+function getRandomPrediction() {
+  let idx;
+  do {
+    idx = Math.floor(Math.random() * predictions.length);
+  } while (idx === lastIndex && predictions.length > 1);
+  lastIndex = idx;
+  return predictions[idx];
+}
+
+function showPrediction() {
+  if (busy) return;
+  busy = true;
+
+  btn.disabled = true;
+  card.classList.remove('show');
+  ball.classList.add('shaking');
+
+  setTimeout(() => {
+    ball.classList.remove('shaking');
+
+    currentPrediction = getRandomPrediction();
+    card.textContent = '«' + currentPrediction + '»';
+    card.classList.add('show');
+
+    total++;
+    counter.textContent = `Получено предсказаний: ${total}`;
+
+    shareBtn.classList.add('show');
+    btn.disabled = false;
+    busy = false;
+  }, 550);
+}
+
+ball.addEventListener('click', showPrediction);
+ball.addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showPrediction(); }
+});
+btn.addEventListener('click', showPrediction);
+
+// ===== Шаринг =====
+shareBtn.addEventListener('click', async () => {
+  const text = `Моё предсказание на 2027: «${currentPrediction}»`;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'Предсказания 2027', text });
+    } catch(e) {}
+  } else {
+    try {
+      await navigator.clipboard.writeText(text);
+      shareBtn.textContent = '✅ Скопировано!';
+      setTimeout(() => shareBtn.textContent = '📤 Поделиться', 2000);
+    } catch(e) {
+      alert(text);
+    }
+  }
+});
+</script>
+<!-- Водяной знак: Автор -->
+<div class="watermark">Автор madliz.design</div>
+
+<style>
+  .watermark {
+    position: fixed;
+    bottom: 15px;
+    left: 15px;                    /* ← слева, как ты просила */
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.4);
+    background: rgba(0, 0, 0, 0.25);
+    padding: 6px 14px;
+    border-radius: 20px;
+    pointer-events: none;          /* не мешает кликам */
+    user-select: none;             /* нельзя выделить текст */
+    z-index: 999;
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    letter-spacing: 0.5px;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+
+  /* На телефонах — чуть меньше и ближе к краю */
+  @media (max-width: 480px) {
+    .watermark {
+      font-size: 11px;
+      bottom: 10px;
+      left: 10px;
+      padding: 5px 10px;
+    }
+  }
+</style>
+</body>
+</html>
