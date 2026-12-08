@@ -3,366 +3,533 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Предсказания на 2027 год</title>
-<meta name="description" content="Узнай своё случайное предсказание на 2027 год!">
+<title>Школа молодых мам</title>
 <style>
   :root {
-    --bg1: #0f0c29;
-    --bg2: #302b63;
-    --bg3: #24243e;
-    --accent: #ffd700;
-    --accent2: #ff6b9d;
-    --text: #f5f5f7;
+    --bg-color: #c5cbe4;       
+    --card-purple: #7b6d90;    
+    --text-cream: #f6ecd4;     
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
-    background-size: 400% 400%;
-    animation: gradientShift 15s ease infinite;
-    color: var(--text);
-    padding: 20px;
-    text-align: center;
-    overflow-x: hidden;
-  }
-
-  @keyframes gradientShift {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
-
-  /* Звёзды на фоне */
-  .stars {
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Georgia', serif; }
+  
+  /* БЛОК СВЯЗИ С МЕДСЕСТРОЙ */
+  .contact-block {
     position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-    z-index: 0;
-  }
-  .star {
-    position: absolute;
-    background: white;
-    border-radius: 50%;
-    animation: twinkle 3s infinite ease-in-out;
-  }
-  @keyframes twinkle {
-    0%, 100% { opacity: 0.2; }
-    50% { opacity: 1; }
-  }
-
-  .container {
-    position: relative;
-    z-index: 1;
-    max-width: 700px;
-    width: 100%;
-  }
-
-  h1 {
-    font-size: clamp(1.8rem, 5vw, 3rem);
-    margin-bottom: 10px;
-    background: linear-gradient(90deg, var(--accent), var(--accent2));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .subtitle {
-    opacity: 0.7;
-    margin-bottom: 30px;
-    font-size: 1rem;
-  }
-
-  /* Кристальный шар */
-  .ball {
-    width: 180px;
-    height: 180px;
-    margin: 0 auto 30px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,215,0,0.3) 30%, rgba(255,107,157,0.5) 60%, rgba(48,43,99,0.9));
-    box-shadow: 0 0 60px rgba(255, 215, 0, 0.4), inset 0 0 40px rgba(255,255,255,0.3);
-    animation: float 4s ease-in-out infinite;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 3rem;
-    cursor: pointer;
-    transition: transform 0.3s;
-  }
-  .ball:hover { transform: scale(1.05); }
-  .ball:active { transform: scale(0.95); }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-15px); }
-  }
-
-  .ball.shaking {
-    animation: shake 0.5s;
-  }
-  @keyframes shake {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-10px) rotate(-5deg); }
-    75% { transform: translateX(10px) rotate(5deg); }
-  }
-
-  /* Карточка предсказания */
-  .prediction-card {
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 20px;
-    padding: 30px 25px;
-    margin: 20px 0;
-    min-height: 120px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: clamp(1rem, 2.5vw, 1.3rem);
-    line-height: 1.6;
-    opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.6s, transform 0.6s;
-  }
-  .prediction-card.show {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Кнопка */
-  .btn {
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    color: #1a1a2e;
-    border: none;
-    padding: 16px 40px;
-    font-size: 1.1rem;
-    font-weight: bold;
-    border-radius: 50px;
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.3s;
-    box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
-    letter-spacing: 0.5px;
-  }
-  .btn:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 35px rgba(255, 107, 157, 0.5);
-  }
-  .btn:active { transform: translateY(0); }
-  .btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    transform: none;
-  }
-
-  /* Счётчик */
-  .counter {
-    margin-top: 25px;
+    top: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(5px);
+    padding: 15px;
+    border-radius: 12px;
+    z-index: 100;
+    color: var(--text-cream);
+    font-family: 'Segoe UI', sans-serif;
     font-size: 0.9rem;
-    opacity: 0.6;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: left;
+    max-width: 250px;
   }
 
-  /* Кнопка шаринга */
-  .share-btn {
-    margin-top: 15px;
-    background: transparent;
-    border: 1px solid rgba(255,255,255,0.3);
-    color: var(--text);
-    padding: 10px 24px;
-    border-radius: 30px;
-    cursor: pointer;
-    font-size: 0.9rem;
-    transition: background 0.3s;
-    display: none;
+  .contact-block p { margin-bottom: 5px; font-weight: 500; }
+  .contact-block .arrow { font-size: 1.2rem; display: block; margin-bottom: 5px; }
+  .contact-phone {
+    background: none; border: none; color: #fff; font-weight: bold; font-size: 1rem;
+    cursor: pointer; padding: 0; font-family: 'Segoe UI', sans-serif;
+    text-decoration: underline; transition: opacity 0.3s;
   }
-  .share-btn.show { display: inline-block; }
-  .share-btn:hover { background: rgba(255,255,255,0.1); }
+  .contact-phone:hover { opacity: 0.8; }
+  .contact-name { margin-top: 5px; margin-bottom: 0 !important; font-style: italic; opacity: 0.9; }
 
-  footer {
-    margin-top: 40px;
-    font-size: 0.8rem;
-    opacity: 0.5;
-    position: relative;
-    z-index: 1;
+  /* ЭКРАН ЗАГРУЗКИ */
+  #loader {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: var(--bg-color); z-index: 9999;
+    display: flex; justify-content: center; align-items: center;
+    transition: opacity 0.8s ease, visibility 0.8s ease;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-content { text-align: center; max-width: 90%; padding: 20px; }
+  .loader-text {
+    font-family: 'Segoe UI', sans-serif; color: var(--text-cream); font-size: 1.1rem;
+    line-height: 1.5; margin-bottom: 20px; text-shadow: 0 2px 5px rgba(0,0,0,0.2); font-weight: 500;
+  }
+  .loader-text.small { font-size: 0.9rem; margin-top: 20px; margin-bottom: 0; opacity: 0.8; text-transform: lowercase; }
+  .loader-track { width: 200px; height: 50px; margin: 0 auto; position: relative; border-bottom: 2px dashed rgba(246, 236, 212, 0.5); }
+  .loader-bear { position: absolute; bottom: -5px; left: 0; font-size: 40px; animation: slideBear 5.5s linear forwards; }
+  @keyframes slideBear { 0% { left: 0; } 100% { left: calc(100% - 40px); } }
+
+  /* ОСНОВНОЙ САЙТ */
+  body {
+    background-color: var(--bg-color);
+    background-image: 
+      url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="10" y="30" font-size="20" opacity="0.15">🧸</text><text x="60" y="80" font-size="20" opacity="0.15">🍼</text></svg>'),
+      url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150"><text x="20" y="50" font-size="24" opacity="0.15">🚗</text><text x="80" y="120" font-size="20" opacity="0.15">⭐</text></svg>');
+    background-size: 100px 100px, 150px 150px;
+    color: var(--text-cream);
+    display: flex; flex-direction: column; min-height: 100vh; overflow-x: hidden;
   }
 
-  @media (max-width: 480px) {
-    .ball { width: 140px; height: 140px; font-size: 2.5rem; }
-    .btn { padding: 14px 30px; font-size: 1rem; }
+  .header { position: relative; width: 100%; height: 200px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+  .header__title {
+    font-size: 3.5rem; text-align: center; text-transform: uppercase; line-height: 1.1;
+    letter-spacing: 2px; color: var(--text-cream); text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+    opacity: 0; transform: translateY(20px); transition: opacity 1s ease, transform 1s ease;
+  }
+  .header__title.is-visible { opacity: 1; transform: translateY(0); }
+
+  .grid-container {
+    flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 30px;
+    padding: 20px 10% 50px 10%; align-content: start; position: relative; z-index: 2;
+  }
+
+  .card {
+    background-color: var(--card-purple); border-radius: 12px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: box-shadow 0.3s ease, transform 0.3s ease;
+    position: relative; overflow: hidden;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.2); }
+  .card--wide { grid-column: span 2; }
+
+  .card__btn {
+    width: 100%; background: none; border: none; padding: 20px;
+    font-size: 1.6rem; font-style: italic; color: var(--text-cream); font-family: 'Georgia', serif;
+    cursor: pointer; text-align: center; display: flex; justify-content: center; align-items: center; gap: 10px;
+  }
+
+  .card__ages {
+    max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.4s ease;
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 0 15px;
+  }
+  .card:hover .card__ages, .card.is-open .card__ages { max-height: 250px; padding: 0 15px 15px 15px; }
+
+  .age-btn {
+    background-color: rgba(255,255,255,0.2); border: 1px solid var(--text-cream); color: var(--text-cream);
+    padding: 6px 10px; border-radius: 20px; font-size: 0.85rem; font-family: 'Segoe UI', sans-serif;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .age-btn:hover { background-color: rgba(255,255,255,0.4); }
+
+  .age-content {
+    max-height: 0; opacity: 0; overflow: hidden; font-family: 'Segoe UI', sans-serif;
+    font-size: 0.95rem; line-height: 1.6; color: var(--text-cream); background: rgba(0,0,0,0.15);
+    padding: 0 15px; border-radius: 8px; margin: 0 15px; text-align: left;
+    transition: max-height 0.5s ease, opacity 0.5s ease, padding 0.4s ease, margin 0.4s ease;
+  }
+  .age-content.active { max-height: 800px; opacity: 1; padding: 15px; margin: 10px 15px 15px 15px; }
+
+  /* Стили для таблицы */
+  .vac-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+  .vac-table th, .vac-table td { border: 1px solid rgba(246, 236, 212, 0.4); padding: 10px; text-align: left; vertical-align: top; }
+  .vac-table th { background-color: rgba(0,0,0,0.2); font-weight: bold; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+  .vac-mandatory { color: #fff; font-weight: bold; }
+  .vac-optional { color: #ffd700; font-style: italic; }
+  .vac-note { font-size: 0.85rem; color: #ffd700; margin-top: 5px; display: block; font-style: italic; }
+  
+  .empty-msg { text-align: center; padding: 20px; font-style: italic; opacity: 0.7; }
+
+  .footer {
+    display: flex; justify-content: space-between; padding: 20px 5%; font-size: 1.1rem;
+    font-family: 'Courier New', monospace; color: var(--text-cream); position: relative; z-index: 2;
+  }
+  .footer a { color: var(--text-cream); text-decoration: none; transition: opacity 0.3s; }
+  .footer a:hover { opacity: 0.7; text-decoration: underline; }
+  .phone-btn { background: none; border: none; color: var(--text-cream); font-size: 1.1rem; font-family: 'Courier New', monospace; cursor: pointer; padding: 0; }
+
+  @media (max-width: 768px) {
+    .contact-block { position: relative; top: 0; left: 0; margin: 10px auto; max-width: 90%; text-align: center; }
+    .loader-text { font-size: 1rem; }
+    .header__title { font-size: 2rem; margin-top: 20px; }
+    .grid-container { grid-template-columns: 1fr; padding: 30px 5%; }
+    .card--wide { grid-column: span 1; }
+    .footer { flex-direction: column; gap: 10px; align-items: center; text-align: center; }
+    .age-content { overflow-x: auto; }
+    .vac-table { min-width: 300px; } 
   }
 </style>
 </head>
 <body>
 
-<div class="stars" id="stars"></div>
+  <div class="contact-block">
+    <p>связаться с моей медсестрой</p>
+    <span class="arrow">⬇️</span>
+    <button class="contact-phone" onclick="copyPhone('+79531547349', this)">+7 (953) 154-73-49</button>
+    <p class="contact-name">Екатерина Александровна</p>
+  </div>
 
-<div class="container">
-  <h1>🔮 Предсказания 2027</h1>
-  <p class="subtitle">Нажми на шар — узнай, что тебя ждёт в новом году</p>
+  <div id="loader">
+    <div class="loader-content">
+      <div class="loader-text">
+        Сайт-справочник создан для участковой медсестры 5 участка ГП №72 Луциковой Екатерины Александровны.
+      </div>
+      <div class="loader-track">
+        <span class="loader-bear">🧸</span>
+      </div>
+      <div class="loader-text small">
+        дизайн madliz
+      </div>
+    </div>
+  </div>
 
-  <div class="ball" id="ball" role="button" tabindex="0" aria-label="Нажми, чтобы получить предсказание">✨</div>
+  <header class="header">
+    <h1 class="header__title" id="mainTitle">
+      <span>🧸</span>
+      Школа молодых<br>мам
+    </h1>
+  </header>
 
-  <div class="prediction-card" id="card" aria-live="polite"></div>
+  <main class="grid-container">
+    
+    <!-- 1. УХОД ЗА НОВОРОЖДЕННЫМ -->
+    <div class="card" onclick="this.classList.toggle('is-open')">
+      <button class="card__btn">👶 Уход за новорожденным</button>
+      <div class="card__ages">
+        <button class="age-btn" onclick="showText(event, 'care-1')">0-1 мес</button>
+        <button class="age-btn" onclick="showText(event, 'care-2')">2-4 мес</button>
+        <button class="age-btn" onclick="showText(event, 'care-3')">4-6 мес</button>
+        <button class="age-btn" onclick="showText(event, 'care-4')">7-9 мес</button>
+        <button class="age-btn" onclick="showText(event, 'care-5')">9-12 мес</button>
+        <button class="age-btn" onclick="showText(event, 'care-6')">1-1.5 года</button>
+      </div>
+      <div class="age-content" id="care-1">
+        Ежедневный утренний туалет: промывание глаз кипяченой водой, чистка носа, обработка пупочной ранки. <br><br>
+        <b>Важно:</b> если при выписке из роддома пупочный остаток сохранен, его нужно содержать сухим и чистым, избегать травмирования. Подмывание после каждого похода в туалет. Воздушные ванны для профилактики опрелостей.
+      </div>
+      <div class="age-content" id="care-2">
+        Ежедневное купание (вода 36.5-37°C). Подбор одежды из натуральных тканей. Прогулки на свежем воздухе.<br><br>
+        Обязательный ежедневный массаж и гимнастика (поглаживания, сгибание ножек) для физического развития и снятия тонуса.
+      </div>
+      <div class="age-content" id="care-3">
+        Ребенок начинает тянуть все в рот — следите за чистотой игрушек. <br><br>
+        Введение прикорма требует идеальной гигиены посуды. Ежедневно умывайте лицо и чистите глаза. Начинайте закаливание: проветривайте комнату перед сном.
+      </div>
+      <div class="age-content" id="care-4">
+        Малыш ползает — мойте полы каждый день. <br><br>
+        Уберите с пола провода, мелкие предметы и лекарства. Начинайте приучать к чистке первых зубов силиконовой щеткой. Купание можно разнообразить игрушками.
+      </div>
+      <div class="age-content" id="care-5">
+        Безопасность в доме: заглушки на розетки, защита углов мебели, блокировка ящиков. <br><br>
+        Приучайте мыть руки после прогулки и перед едой. Купание остается важным ритуалом перед сном. Одежда должна быть удобной и не стеснять движений.
+      </div>
+      <div class="age-content" id="care-6">
+        Учите ребенка умываться, чистить зубы щеткой (с вашей помощью) и вытирать руки полотенцем. <br><br>
+        Приучение к горшку требует терпения и регулярности. Не ругайте за промахи. Поощряйте самостоятельность в одевании и раздевании.
+      </div>
+    </div>
 
-  <button class="btn" id="btn">Получить предсказание</button>
+    <!-- 2. ГРУДНОЕ ВСКАРМЛИВАНИЕ -->
+    <div class="card" onclick="this.classList.toggle('is-open')">
+      <button class="card__btn">🍼 Грудное вскармливание</button>
+      <div class="card__ages">
+        <button class="age-btn" onclick="showText(event, 'gw-1')">0-1 мес</button>
+        <button class="age-btn" onclick="showText(event, 'gw-2')">2-4 мес</button>
+        <button class="age-btn" onclick="showText(event, 'gw-3')">4-6 мес</button>
+        <button class="age-btn" onclick="showText(event, 'gw-4')">7-9 мес</button>
+        <button class="age-btn" onclick="showText(event, 'gw-5')">9-12 мес</button>
+        <button class="age-btn" onclick="showText(event, 'gw-6')">1-1.5 года</button>
+      </div>
+      <div class="age-content" id="gw-1">
+        <b>Главное правило:</b> во время кормления маме и ребенку должно быть удобно и комфортно. Мама должна расслабиться, опереться на спинку. Ребенок повернут к маме, носик на уровне соска. <br><br>
+        Кормите по требованию (8-10 раз в сутки). Ночные кормления обязательны. Маме необходимо пить 1.5-2 литра жидкости, питаться полноценно, без жестких диет.
+      </div>
+      <div class="age-content" id="gw-2">
+        Грудное молоко — самое адаптированное питание. Оно способствует интеллектуальному развитию и защищает от инфекций. <br><br>
+        Кормление остается по требованию. Допаивать водой нужно, если ребенок на грудном вскармливании. Если малыш беспокоен, проверьте правильность захвата груди (в ротике должна быть не только сосок, но и ареола).
+      </div>
+      <div class="age-content" id="gw-3">
+        Грудное молоко остается основной пищей, но начинается введение прикорма. <br><br>
+        Прикладывайте к груди до и после прикорма, чтобы сохранить лактацию и помочь малышу успокоиться. Не отнимайте грудь резко, если ребенок наелся — дайте ему время.
+      </div>
+      <div class="age-content" id="gw-4">
+        Малыш становится активнее, но грудное вскармливание сохраняется. <br><br>
+        Кормления утром, на дневные сны, вечером и ночью — это важная поддержка иммунитета и эмоциональная связь с мамой. Грудь помогает ребенку успокоиться во время прорезывания зубов.
+      </div>
+      <div class="age-content" id="gw-5">
+        Прикладывания становятся реже, но грудь остается важным источником антител. <br><br>
+        Это ваше «секретное оружие» во время болезней или стресса. Не отказывайте ребенку в груди, если он просит, даже если кажется, что он уже большой.
+      </div>
+      <div class="age-content" id="gw-6">
+        Завершение лактации происходит по желанию мамы и ребенка. <br><br>
+        Грудное молоко можно сохранять на ночь и для успокоения. Питание становится преимущественно из общего стола. Главное — делать это постепенно и без стресса для малыша.
+      </div>
+    </div>
 
-  <button class="share-btn" id="shareBtn">📤 Поделиться</button>
+    <!-- 3. РАЗВИТИЕ РЕБЁНКА -->
+    <div class="card" onclick="this.classList.toggle('is-open')">
+      <button class="card__btn">🧠 Развитие ребёнка</button>
+      <div class="card__ages">
+        <button class="age-btn" onclick="showText(event, 'dev-1')">0-1 мес</button>
+        <button class="age-btn" onclick="showText(event, 'dev-2')">2-4 мес</button>
+        <button class="age-btn" onclick="showText(event, 'dev-3')">4-6 мес</button>
+        <button class="age-btn" onclick="showText(event, 'dev-4')">7-9 мес</button>
+        <button class="age-btn" onclick="showText(event, 'dev-5')">9-12 мес</button>
+        <button class="age-btn" onclick="showText(event, 'dev-6')">1-1.5 года</button>
+      </div>
+      <div class="age-content" id="dev-1">
+        Зрительное и слуховое сосредоточение: малыш замирает, фиксирует взгляд на лице мамы, прислушивается к звукам. <br><br>
+        Лежа на животе, кратковременно пытается удержать голову. <b>Совет:</b> выкладывайте на живот как можно чаще, разговаривайте с ребенком, пойте песенки.
+      </div>
+      <div class="age-content" id="dev-2">
+        Появляется «комплекс оживления»: улыбка, гуление и активные движения ручками при виде взрослого. <br><br>
+        Уверенно держит голову в вертикальном положении. Направляет ручки к игрушке. Показывайте яркие контрастные предметы, вкладывайте их в ручку малыша.
+      </div>
+      <div class="age-content" id="dev-3">
+        Громко смеется, произносит гласные звуки. Тянется к игрушкам и захватывает их. <br><br>
+        Переворачивается со спины на живот и обратно. Сидит с поддержкой. Узнает близких. Читайте книжки с картинками, играйте в «ладушки».
+      </div>
+      <div class="age-content" id="dev-4">
+        Появляется лепет (слоги «ба», «ма»). Ребенок активно ползает, перекладывает предметы из руки в руку. <br><br>
+        Уверенно сидит без поддержки. Встает у опоры, пытается шагать. <b>Важно:</b> поощряйте ползание, создавайте безопасное пространство для исследования.
+      </div>
+      <div class="age-content" id="dev-5">
+        Произносит первые слова («мама», «дай»). Ходит с поддержкой за руку или самостоятельно. <br><br>
+        Выполняет простые просьбы («покажи», «дай»). Играйте в сортеры, собирайте пирамидки. Развивайте мелкую моторику (перебирание круп, лепка).
+      </div>
+      <div class="age-content" id="dev-6">
+        Словарный запас от 10 до 20 слов. Ходит уверенно, приседает, наклоняется. <br><br>
+        Различает формы (кубик, шарик). Начинает рисовать каракули, проявляет интерес к книжкам. Развивайте речь через игру и общение, задавайте вопросы.
+      </div>
+    </div>
 
-  <div class="counter" id="counter"></div>
-</div>
+    <!-- 4. ВВЕДЕНИЕ ПРИКОРМА -->
+    <div class="card" onclick="this.classList.toggle('is-open')">
+      <button class="card__btn">🥦 Введение прикорма</button>
+      <div class="card__ages">
+        <button class="age-btn" onclick="showText(event, 'food-1')">0-1 мес</button>
+        <button class="age-btn" onclick="showText(event, 'food-2')">2-4 мес</button>
+        <button class="age-btn" onclick="showText(event, 'food-3')">4-6 мес</button>
+        <button class="age-btn" onclick="showText(event, 'food-4')">7-9 мес</button>
+        <button class="age-btn" onclick="showText(event, 'food-5')">9-12 мес</button>
+        <button class="age-btn" onclick="showText(event, 'food-6')">1-1.5 года</button>
+      </div>
+      <div class="age-content" id="food-1">
+        Пища — только грудное молоко или адаптированная молочная смесь. <br><br>
+        Допаивать водой не нужно, если нет жары или температуры. Прикорм в этом возрасте не вводится. Основа здоровья — правильное питание мамы.
+      </div>
+      <div class="age-content" id="food-2">
+        <b>Правила введения прикорма:</b><br><br>
+        При заболевании новые продукты вводить нельзя. При аллергии продукт отменяется, повторно можно попробовать через 2-3 недели.
+      </div>
+      <div class="age-content" id="food-3">
+        Оптимальное время для начала прикорма. <br><br>
+        Первое блюдо — однокомпонентное овощное пюре (кабачок, брокколи) или безмолочная каша. Начинать с 0.5 чайной ложки, доводя до 150-200 г. Запивать грудью или смесью (если ребенок на смеси - допаивать водой). <b>Важно:</b> вводите по одному продукту в неделю и следите за реакцией.
+      </div>
+      <div class="age-content" id="food-4">
+        В рацион вводятся каши (рис, гречка, кукуруза), мясо (индейка, кролик), желток (с 7 мес), творог и кефир. <br><br>
+        Появляются фруктовые соки и пюре. Консистенция блюд становится более густой. Приучайте есть с ложки, а не из бутылочки.
+      </div>
+      <div class="age-content" id="food-5">
+        Прикорм становится основной пищей (3-4 раза в день). <br><br>
+        Можно давать супы, мелко нарезанные отварные овощи, хлеб, детское печенье. Грудь или смесь остаются на сны и ночь. Не заставляйте ребенка есть силой.
+      </div>
+      <div class="age-content" id="food-6">
+        Переход на общий стол с учетом возраста и аллергенов (рыба, яйца, орехи в перетертом виде). <br><br>
+        Порции увеличиваются. Учите ребенка жевать твердую пищу и пить из кружки. Следите за тем, чтобы еда была безопасной (без мелких костей и твердых кусков).
+      </div>
+    </div>
 
-<footer>© 2027 Предсказания. Все совпадения случайны 😉</footer>
+    <!-- 5. ПРОФИЛАКТИКА ЗАБОЛЕВАНИЙ И ПЕРВАЯ ПОМОЩЬ -->
+    <div class="card" onclick="this.classList.toggle('is-open')">
+      <button class="card__btn">🩺 Профилактика и первая помощь</button>
+      <div class="card__ages">
+        <button class="age-btn" onclick="showText(event, 'med-1')">0-1 мес</button>
+        <button class="age-btn" onclick="showText(event, 'med-2')">2-4 мес</button>
+        <button class="age-btn" onclick="showText(event, 'med-3')">4-6 мес</button>
+        <button class="age-btn" onclick="showText(event, 'med-4')">7-9 мес</button>
+        <button class="age-btn" onclick="showText(event, 'med-5')">9-12 мес</button>
+        <button class="age-btn" onclick="showText(event, 'med-6')">1-1.5 года</button>
+      </div>
+      <div class="age-content" id="med-1">
+        Вакцинация от гепатита В и туберкулеза (БЦЖ) в роддоме. <br><br>
+        Ежедневная обработка пупочной ранки. Соблюдение идеальной чистоты в комнате (влажная уборка). Для формирования иммунитета важно грудное вскармливание.
+      </div>
+      <div class="age-content" id="med-2">
+        Плановые прививки: АКДС, полиомиелит, пневмококк. <br><br>
+        Следите за температурой после вакцинации. При повышении давайте жаропонижающее (по назначению врача). <b>Первая помощь при удушье:</b> положить ребенка на живот и похлопать между лопатками.
+      </div>
+      <div class="age-content" id="med-3">
+        Вторая вакцинация АКДС. <br><br>
+        Профилактика аллергии при вводе прикорма (вводить по одному продукту). Обрабатывайте ссадины антисептиком. <b>Первая помощь при ожоге:</b> охладить место прохладной водой в течение 10-15 минут.
+      </div>
+      <div class="age-content" id="med-4">
+        Третья вакцинация АКДС. <br><br>
+        Профилактика травматизма: закрыть розетки, убрать скатерти со стола, убрать провода. При падении следите за поведением (рвота, сонливость — повод вызвать врача).
+      </div>
+      <div class="age-content" id="med-5">
+        Вакцинация от кори, паротита и краснухи в 12 месяцев. <br><br>
+        Профилактика ОРВИ: частое проветривание, влажная уборка, увлажнитель воздуха. Учите ребенка мыть руки с мылом. Закаливание (прогулки в любую погоду) укрепляет иммунитет.
+      </div>
+      <div class="age-content" id="med-6">
+        Ревакцинация АКДС и полиомиелита в 1.5 года. <br><br>
+        Профилактика бытовых травм. Учите ребенка основам безопасности (не трогать горячее, не брать острые предметы). При отравлении — промыть желудок и вызвать скорую.
+      </div>
+    </div>
 
-<script>
-// ===== Предсказания (добавьте свои) =====
-const predictions = [
-  "В 2027 году ты наконец поймёшь, чего хочешь от жизни.",
-  "Тебя ждёт неожиданное путешествие в новую страну.",
-  "Звезды говорят: крупная финансовая удача уже близко.",
-  "Ты встретишь человека, который изменит твоё мировоззрение.",
-  "2027 год принесёт тебе долгожданную гармонию в отношениях.",
-  "Твоё хобби превратится во что-то большее.",
-  "Неожиданное предложение о работе изменит всё.",
-  "Ты наконец начнёшь то дело, о котором мечтал годами.",
-  "Здоровье укрепится, а энергия будет бить ключом.",
-  "Старый друг вернётся в твою жизнь с важной новостью.",
-  "Ты получишь признание за то, что раньше казалось незаметным.",
-  "2027 — год перемен: переезд или ремонт не за горами.",
-  "Тебя ждёт романтическое приключение, которого ты не ждал.",
-  "Финансовая независимость станет ближе, чем кажется.",
-  "Ты откроешь в себе талант, о котором не подозревал.",
-  "Год принесёт важное знакомство через интернет.",
-  "Ты научишься говорить «нет» и почувствуешь свободу.",
-  "Крупная покупка окажется очень удачной.",
-  "Твоя мечта начнёт сбываться с неожиданной стороны.",
-  "2027 год подарит тебе уверенность в завтрашнем дне.",
-  "Ты помиришься с тем, с кем давно был в ссоре.",
-  "Удача придёт через случайную встречу.",
-  "Тебя ждёт творческий прорыв.",
-  "Год научит тебя важному уроку — и это к лучшему.",
-  "Ты найдёшь ответ на вопрос, который мучил годами."
-];
+    <!-- 6. РЕЖИМ ДНЯ -->
+    <div class="card" onclick="this.classList.toggle('is-open')">
+      <button class="card__btn">⏰ Режим дня</button>
+      <div class="card__ages">
+        <button class="age-btn" onclick="showText(event, 'mode-1')">0-1 мес</button>
+        <button class="age-btn" onclick="showText(event, 'mode-2')">2-4 мес</button>
+        <button class="age-btn" onclick="showText(event, 'mode-3')">4-6 мес</button>
+        <button class="age-btn" onclick="showText(event, 'mode-4')">7-9 мес</button>
+        <button class="age-btn" onclick="showText(event, 'mode-5')">9-12 мес</button>
+        <button class="age-btn" onclick="showText(event, 'mode-6')">1-1.5 года</button>
+      </div>
+      <div class="age-content" id="mode-1">
+        Сон занимает 18-20 часов в сутки. Бодрствование всего 0.5-1 час. <br><br>
+        Кормления 8-10 раз. Ночной сон длится около 8-9 часов с перерывами на кормление. <b>Важно:</b> установите режим дня с первых дней жизни, это успокаивает малыша.
+      </div>
+      <div class="age-content" id="mode-2">
+        Сон 16-18 часов. Дневной сон 4 раза по 2-2.5 часа. Бодрствование 1.5-2 часа. <br><br>
+        Кормления 6-7 раз. Ночной сон может составлять 8-10 часов. Начинайте вводить ритуалы перед сном (купание, колыбельная).
+      </div>
+      <div class="age-content" id="mode-3">
+        Сон 15-17 часов. Дневной сон 3-4 раза. Бодрствование 2 часа. <br><br>
+        Купание лучше перенести на вечер (в 21:00), это станет ритуалом перед ночным сном (10-11 часов). Прогулки на улице 2-3 раза в день.
+      </div>
+      <div class="age-content" id="mode-4">
+        Сон 14-15 часов. Дневной сон 3 раза. Бодрствование 2-2.5 часа. <br><br>
+        Кормления 4-5 раз. Ночной сон 10-11 часов. Ребенок много двигается, поэтому важно чередовать активность и отдых. Соблюдайте ритуалы отхода ко сну.
+      </div>
+      <div class="age-content" id="mode-5">
+        Сон 13-14 часов. Дневной сон 2 раза по 2-2.5 часа. Бодрствование 3-3.5 часа. <br><br>
+        Кормления 4 раза. Режим стабилизируется. Старайтесь укладывать спать в одно и то же время, чтобы избежать переутомления.
+      </div>
+      <div class="age-content" id="mode-6">
+        Сон 12-13 часов. Дневной сон 1 раз (2-3 часа). Бодрствование 4-5 часов. <br><br>
+        Кормления 4 раза в день. Ночной сон 10-11 часов. Прогулки 2 раза в день. Активные игры должны заканчиваться за час до сна.
+      </div>
+    </div>
 
-// ===== Звёзды =====
-const starsContainer = document.getElementById('stars');
-for (let i = 0; i < 80; i++) {
-  const s = document.createElement('div');
-  s.className = 'star';
-  const size = Math.random() * 2.5 + 0.5;
-  s.style.width = size + 'px';
-  s.style.height = size + 'px';
-  s.style.left = Math.random() * 100 + '%';
-  s.style.top = Math.random() * 100 + '%';
-  s.style.animationDelay = Math.random() * 3 + 's';
-  starsContainer.appendChild(s);
-}
+    <!-- 7. ПРИВИВКИ -->
+    <div class="card card--wide" onclick="this.classList.toggle('is-open')">
+      <button class="card__btn">💉 Прививки</button>
+      <div class="card__ages">
+        <button class="age-btn" onclick="showText(event, 'vac-1')">0-1 мес</button>
+        <button class="age-btn" onclick="showText(event, 'vac-2')">2-4 мес</button>
+        <button class="age-btn" onclick="showText(event, 'vac-3')">4-6 мес</button>
+        <button class="age-btn" onclick="showText(event, 'vac-4')">7-9 мес</button>
+        <button class="age-btn" onclick="showText(event, 'vac-5')">9-12 мес</button>
+        <button class="age-btn" onclick="showText(event, 'vac-6')">1-1.5 года</button>
+      </div>
+      
+      <div class="age-content" id="vac-1">
+        <table class="vac-table">
+          <tr><th>Возраст</th><th>Прививка</th><th>Статус</th></tr>
+          <tr><td>1-е сутки</td><td>Гепатит B</td><td class="vac-mandatory">Обязательная</td></tr>
+          <tr><td>3-7 день</td><td>Туберкулез (БЦЖ)</td><td class="vac-mandatory">Обязательная</td></tr>
+          <tr><td>1 месяц</td><td>Гепатит B (вторая)</td><td class="vac-mandatory">Обязательная</td></tr>
+        </table>
+      </div>
 
-// ===== Логика =====
-const ball = document.getElementById('ball');
-const btn = document.getElementById('btn');
-const card = document.getElementById('card');
-const counter = document.getElementById('counter');
-const shareBtn = document.getElementById('shareBtn');
+      <div class="age-content" id="vac-2">
+        <table class="vac-table">
+          <tr><th>Возраст</th><th>Прививка</th><th>Статус</th></tr>
+          <tr><td>2 месяца</td><td>Пневмококковая инфекция</td><td class="vac-mandatory">Обязательная</td></tr>
+          <tr><td>2 месяца</td><td>Ротавирусная инфекция (первая)</td><td class="vac-optional">Рекомендуемая</td></tr>
+          <tr>
+            <td>3 месяца</td>
+            <td>
+              АКДС + Полиомиелит + Гемофильная инфекция 
+              <span class="vac-note">(Комплексная вакцина «Пентаксим»)</span>
+            </td>
+            <td class="vac-mandatory">Обязательная</td>
+          </tr>
+        </table>
+      </div>
 
-let lastIndex = -1;
-let total = 0;
-let busy = false;
-let currentPrediction = '';
+      <div class="age-content" id="vac-3">
+        <table class="vac-table">
+          <tr><th>Возраст</th><th>Прививка</th><th>Статус</th></tr>
+          <tr>
+            <td>4.5 месяца</td>
+            <td>
+              АКДС + Полиомиелит + Гемофильная инфекция (вторая)
+              <span class="vac-note">(Комплексная вакцина «Пентаксим»)</span>
+            </td>
+            <td class="vac-mandatory">Обязательная</td>
+          </tr>
+          <tr><td>4.5 месяца</td><td>Пневмококк (вторая)</td><td class="vac-mandatory">Обязательная</td></tr>
+          <tr><td>5 месяцев</td><td>Ротавирусная инфекция (третья)</td><td class="vac-optional">Рекомендуемая</td></tr>
+          <tr><td>6 месяцев</td><td>Гепатит B (третья)</td><td class="vac-mandatory">Обязательная</td></tr>
+          <tr><td>6 месяцев</td><td>Грипп (ежегодно)</td><td class="vac-optional">Рекомендуемая</td></tr>
+        </table>
+      </div>
 
-function getRandomPrediction() {
-  let idx;
-  do {
-    idx = Math.floor(Math.random() * predictions.length);
-  } while (idx === lastIndex && predictions.length > 1);
-  lastIndex = idx;
-  return predictions[idx];
-}
+      <div class="age-content" id="vac-4">
+        <div class="empty-msg">В возрасте 7-9 месяцев плановые прививки не проводятся.</div>
+      </div>
 
-function showPrediction() {
-  if (busy) return;
-  busy = true;
+      <div class="age-content" id="vac-5">
+        <table class="vac-table">
+          <tr><th>Возраст</th><th>Прививка</th><th>Статус</th></tr>
+          <tr><td>12 месяцев</td><td>Корь, краснуха, паротит</td><td class="vac-mandatory">Обязательная</td></tr>
+          <tr><td>12 месяцев</td><td>Гепатит B (четвертая - если по схеме 0-1-2-12)</td><td class="vac-mandatory">Обязательная</td></tr>
+          <tr><td>12 месяцев</td><td>Менингококковая инфекция</td><td class="vac-optional">По эпидпоказаниям</td></tr>
+        </table>
+      </div>
 
-  btn.disabled = true;
-  card.classList.remove('show');
-  ball.classList.add('shaking');
+      <div class="age-content" id="vac-6">
+        <table class="vac-table">
+          <tr><th>Возраст</th><th>Прививка</th><th>Статус</th></tr>
+          <tr><td>15 месяцев</td><td>Пневмококк (ревакцинация)</td><td class="vac-mandatory">Обязательная</td></tr>
+          <tr>
+            <td>18 месяцев</td>
+            <td>
+              Ревакцинация АКДС + Полиомиелит + Гемофильная инфекция
+              <span class="vac-note">(Комплексная вакцина «Пентаксим»)</span>
+            </td>
+            <td class="vac-mandatory">Обязательная</td>
+          </tr>
+        </table>
+      </div>
+    </div>
 
-  setTimeout(() => {
-    ball.classList.remove('shaking');
+  </main>
 
-    currentPrediction = getRandomPrediction();
-    card.textContent = '«' + currentPrediction + '»';
-    card.classList.add('show');
+  <footer class="footer">
+    <a href="https://p-72.ru/" target="_blank">СПб ГБУЗ №72 ДО</a>
+    <button class="phone-btn" id="footerPhoneBtn" onclick="copyPhone('241-54-58', this)">единый телефон 241-54-58</button>
+  </footer>
 
-    total++;
-    counter.textContent = `Получено предсказаний: ${total}`;
+  <script>
+    // ЛОГИКА ЗАГРУЗКИ
+    setTimeout(() => {
+      const loader = document.getElementById('loader');
+      const title = document.getElementById('mainTitle');
+      
+      if(loader) loader.classList.add('hidden');
+      
+      setTimeout(() => {
+        if(title) title.classList.add('is-visible');
+      }, 800);
 
-    shareBtn.classList.add('show');
-    btn.disabled = false;
-    busy = false;
-  }, 550);
-}
+    }, 5500); 
 
-ball.addEventListener('click', showPrediction);
-ball.addEventListener('keydown', e => {
-  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showPrediction(); }
-});
-btn.addEventListener('click', showPrediction);
-
-// ===== Шаринг =====
-shareBtn.addEventListener('click', async () => {
-  const text = `Моё предсказание на 2027: «${currentPrediction}»`;
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: 'Предсказания 2027', text });
-    } catch(e) {}
-  } else {
-    try {
-      await navigator.clipboard.writeText(text);
-      shareBtn.textContent = '✅ Скопировано!';
-      setTimeout(() => shareBtn.textContent = '📤 Поделиться', 2000);
-    } catch(e) {
-      alert(text);
+    // КОПИРОВАНИЕ НОМЕРА
+    function copyPhone(number, btnElement) {
+      navigator.clipboard.writeText(number).then(() => {
+        const originalText = btnElement.innerText;
+        btnElement.innerText = 'Номер скопирован!';
+        setTimeout(() => { btnElement.innerText = originalText; }, 2000);
+      });
     }
-  }
-});
-</script>
-<!-- Водяной знак: Автор -->
-<div class="watermark">Автор madliz.design</div>
 
-<style>
-  .watermark {
-    position: fixed;
-    bottom: 15px;
-    left: 15px;                    /* ← слева, как ты просила */
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.4);
-    background: rgba(0, 0, 0, 0.25);
-    padding: 6px 14px;
-    border-radius: 20px;
-    pointer-events: none;          /* не мешает кликам */
-    user-select: none;             /* нельзя выделить текст */
-    z-index: 999;
-    backdrop-filter: blur(5px);
-    -webkit-backdrop-filter: blur(5px);
-    letter-spacing: 0.5px;
-    font-family: 'Segoe UI', system-ui, sans-serif;
-  }
-
-  /* На телефонах — чуть меньше и ближе к краю */
-  @media (max-width: 480px) {
-    .watermark {
-      font-size: 11px;
-      bottom: 10px;
-      left: 10px;
-      padding: 5px 10px;
+    // АККОРДЕОН
+    function showText(event, id) {
+      event.stopPropagation();
+      const content = document.getElementById(id);
+      if (!content) return;
+      const parentCard = content.parentElement;
+      const allContents = parentCard.querySelectorAll('.age-content');
+      allContents.forEach(c => {
+        if (c !== content) c.classList.remove('active');
+      });
+      content.classList.toggle('active');
     }
-  }
-</style>
+  </script>
+
 </body>
 </html>
